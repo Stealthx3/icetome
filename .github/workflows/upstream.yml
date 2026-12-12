@@ -1,0 +1,28 @@
+# Keeps IceTome up with Grimmory through icesuite-forkkit (see .icesuite.json, the "fork" section):
+# mirror moves the `upstream` branch to Grimmory's newest stable release, canary test-merges it into `develop`
+# and reports conflicts, and adopt brings the release in through a checked pull request that merges itself
+# when every check passes (adopt: auto).
+name: upstream
+on:
+  schedule:
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+jobs:
+  mirror:
+    uses: Stealthx3/icesuite-forkkit/.github/workflows/fork-mirror.yml@v1.0.0
+    permissions: { contents: write, issues: write }
+    with: { app-id: "${{ vars.FORKKIT_APP_ID }}" }
+    secrets: { app-private-key: "${{ secrets.FORKKIT_APP_KEY }}" }
+  canary:
+    needs: mirror
+    uses: Stealthx3/icesuite-forkkit/.github/workflows/fork-canary.yml@v1.0.0
+    permissions: { contents: read }
+  adopt:
+    needs: mirror
+    uses: Stealthx3/icesuite-forkkit/.github/workflows/fork-adopt.yml@v1.0.0
+    permissions: { contents: write, pull-requests: write, issues: write }
+    with:
+      app-id: "${{ vars.FORKKIT_APP_ID }}"
+      node-version: "26"
+      java-version: "25"
+    secrets: { app-private-key: "${{ secrets.FORKKIT_APP_KEY }}" }

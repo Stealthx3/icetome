@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "devkit": "1.0.0",
+  "project": { "name": "icetome", "title": "IceTome", "repo": "Stealthx3/icetome", "kind": "app" },
+  "plugins": { "icesuite-forkkit": "1.0.0" },
+  "fork": {
+    "upstream": "grimmory-tools/grimmory",
+    "kind": "tracking",
+    "track": "releases",
+    "branches": { "upstream": "upstream", "work": "develop" },
+    "marker": "ICETOME-HOOK",
+    "exempt": ["README.md"],
+    "adopt": "auto",
+    "checks": [
+      { "name": "backend tests", "run": "cd backend && ./gradlew test --no-daemon --parallel" },
+      { "name": "frontend tests", "run": "cd frontend && pnpm=\"$(node -p \"require('../package.json').packageManager\")\" && npx -y \"$pnpm\" install --frozen-lockfile && TZ=UTC npx -y \"$pnpm\" run test" }
+    ]
+  }
+}
