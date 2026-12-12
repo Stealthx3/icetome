@@ -1,0 +1,11 @@
+# Every line IceTome adds to a file it shares with Grimmory carries an ICETOME-HOOK marker (icesuite-forkkit).
+name: markers
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [develop]
+jobs:
+  markers:
+    uses: Stealthx3/icesuite-forkkit/.github/workflows/fork-markers.yml@v1.0.0
+    permissions: { contents: read }
